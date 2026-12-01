@@ -34,7 +34,7 @@ export const PERSONAL_INFO = {
   email: 'bharghavareddy615@gmail.com',
   linkedin: 'www.linkedin.com/in/beemireddy-venkata-bharghava-reddy',
   location: 'Nandyal, Andhra Pradesh, India',
-  resumeUrl: 'https://drive.google.com/file/d/1xYVj0NlT6o1B0LgN0gX-G9H-T0j-T9T2/view?usp=sharing',
+  resumeUrl: 'https://docs.google.com/document/d/1IMJQlIbaBpHIKW2hsxOmm1_Vcjc-FXBx/edit?usp=sharing&ouid=117526699114029754976&rtpof=true&sd=true'
 };
 
 export const SKILL_GROUPS: SkillGroup[] = [

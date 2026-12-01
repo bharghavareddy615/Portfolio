@@ -31,7 +31,7 @@ const WebGLFallback: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => (
   </div>
 );
 
-export const HeroCanvas: React.FC = () => {
+export const HeroCanvas: React.FC<{ className?: string }> = ({ className = '' }) => {
   const { theme } = useTheme();
   const reducedMotion = useReducedMotion();
   const webglSupported = useWebGLSupport();
@@ -41,7 +41,7 @@ export const HeroCanvas: React.FC = () => {
   }
 
   return (
-    <div className="relative h-[380px] sm:h-[460px] lg:h-[520px] w-full rounded-3xl overflow-hidden">
+    <div className={`relative w-full rounded-3xl overflow-hidden ${className || 'h-[360px] sm:h-[420px] lg:h-[440px]'}`}>
       <Suspense
         fallback={
           <div className="h-full w-full flex items-center justify-center glass-panel rounded-3xl">
@@ -51,7 +51,7 @@ export const HeroCanvas: React.FC = () => {
       >
         <Canvas
           dpr={[1, 2]}
-          camera={{ position: [0.35, 0.55, 5.2], fov: 42 }}
+          camera={{ position: [0.18, 0.5, 6.1], fov: 39 }}
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         >
           {theme === 'light' ? (
