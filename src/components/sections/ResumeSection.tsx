@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FileText, Download } from 'lucide-react';
+import { FileText, ExternalLink } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import { GlassCard } from '../ui/GlassCard';
 import { MagneticButton } from '../ui/MagneticButton';
@@ -13,7 +13,7 @@ export const ResumeSection: React.FC = () => {
         <SectionHeading
           badge="Resume"
           title="Curriculum Vitae"
-          subtitle="Link your PDF resume in public/resume.pdf and update PERSONAL_INFO.resumeUrl when ready."
+          subtitle="View or download my latest resume."
         />
 
         <motion.div
@@ -39,10 +39,12 @@ export const ResumeSection: React.FC = () => {
 
             <MagneticButton
               href={PERSONAL_INFO.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-5 py-3 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 dark:bg-gradient-to-r dark:from-cyan-500 dark:to-violet-600 shadow-md"
             >
-              <Download className="h-4 w-4" />
-              <span>Resume Placeholder (Add PDF)</span>
+              <ExternalLink className="h-4 w-4" />
+              <span>View Resume</span>
             </MagneticButton>
           </GlassCard>
         </motion.div>

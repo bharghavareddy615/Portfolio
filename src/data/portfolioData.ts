@@ -32,9 +32,9 @@ export const PERSONAL_INFO = {
   github: 'https://github.com/bharghavareddy615',
   // Editable placeholders for contact & social links
   email: 'bharghavareddy615@gmail.com',
-  linkedin: 'www.linkedin.com/in/beemireddy-venkata-bharghava-reddy',
+  linkedin: 'https://www.linkedin.com/in/beemireddy-venkata-bharghava-reddy',
   location: 'Nandyal, Andhra Pradesh, India',
-  resumeUrl: 'https://docs.google.com/document/d/1IMJQlIbaBpHIKW2hsxOmm1_Vcjc-FXBx/edit?usp=sharing&ouid=117526699114029754976&rtpof=true&sd=true'
+  resumeUrl: 'https://docs.google.com/document/d/1IMJQlIbaBpHIKW2hsxOmm1_Vcjc-FXBx/edit?usp=sharing&ouid=117526699114029754976&rtpof=true&sd=true',
 };
 
 export const SKILL_GROUPS: SkillGroup[] = [

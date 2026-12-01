@@ -46,8 +46,8 @@ export const ContactSection: React.FC = () => {
                   Connect with me
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Feel free to reach out via GitHub or update the email and LinkedIn placeholders
-                  in <code className="font-mono text-xs">src/data/portfolioData.ts</code>.
+                  Feel free to reach out via GitHub, LinkedIn, or email for AI Engineering and
+                  Software Engineering opportunities.
                 </p>
 
                 <div className="space-y-3 pt-2">
@@ -72,7 +72,7 @@ export const ContactSection: React.FC = () => {
                   >
                     <Mail className="h-5 w-5 text-emerald-600 dark:text-cyan-400" />
                     <div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Email (Placeholder)</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">Email</p>
                       <p className="text-sm font-medium text-slate-800 dark:text-slate-100">
                         {PERSONAL_INFO.email}
                       </p>
@@ -87,9 +87,9 @@ export const ContactSection: React.FC = () => {
                   >
                     <LinkedinIcon className="h-5 w-5 text-emerald-600 dark:text-cyan-400" />
                     <div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">LinkedIn (Placeholder)</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">LinkedIn</p>
                       <p className="text-sm font-medium text-slate-800 dark:text-slate-100">
-                        Update LinkedIn Profile URL
+                        beemireddy-venkata-bharghava-reddy
                       </p>
                     </div>
                   </a>
