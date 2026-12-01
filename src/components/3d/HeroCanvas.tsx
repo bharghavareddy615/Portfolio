@@ -1,0 +1,71 @@
+import React, { Suspense } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { useTheme } from '../../context/ThemeContext';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useWebGLSupport } from '../../hooks/useWebGLSupport';
+
+const LightLaptopScene = React.lazy(() =>
+  import('./LightLaptopScene').then((m) => ({ default: m.LightLaptopScene }))
+);
+const DarkNeuralScene = React.lazy(() =>
+  import('./DarkNeuralScene').then((m) => ({ default: m.DarkNeuralScene }))
+);
+
+const WebGLFallback: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => (
+  <div className="h-full w-full flex flex-col items-center justify-center rounded-3xl glass-panel p-8 text-center">
+    <div
+      className={`h-24 w-24 rounded-full mb-4 flex items-center justify-center ${
+        theme === 'light'
+          ? 'bg-emerald-500/15 text-emerald-600 border border-emerald-500/30'
+          : 'bg-cyan-400/15 text-cyan-300 border border-cyan-400/30'
+      }`}
+    >
+      <span className="font-mono text-2xl font-bold">3D</span>
+    </div>
+    <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+      Interactive 3D Scene ({theme === 'light' ? 'Developer Workstation' : 'Neural Network Globe'})
+    </p>
+    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-xs">
+      WebGL is unavailable on this device or browser. All portfolio sections remain fully accessible.
+    </p>
+  </div>
+);
+
+export const HeroCanvas: React.FC = () => {
+  const { theme } = useTheme();
+  const reducedMotion = useReducedMotion();
+  const webglSupported = useWebGLSupport();
+
+  if (!webglSupported) {
+    return <WebGLFallback theme={theme} />;
+  }
+
+  return (
+    <div className="relative h-[380px] sm:h-[460px] lg:h-[520px] w-full rounded-3xl overflow-hidden">
+      <Suspense
+        fallback={
+          <div className="h-full w-full flex items-center justify-center glass-panel rounded-3xl">
+            <div className="h-10 w-10 rounded-full border-2 border-emerald-500 dark:border-cyan-400 border-t-transparent animate-spin" />
+          </div>
+        }
+      >
+        <Canvas
+          dpr={[1, 2]}
+          camera={{ position: [0.35, 0.55, 5.2], fov: 42 }}
+          gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+        >
+          {theme === 'light' ? (
+            <LightLaptopScene reducedMotion={reducedMotion} />
+          ) : (
+            <DarkNeuralScene reducedMotion={reducedMotion} />
+          )}
+        </Canvas>
+      </Suspense>
+
+      {/* Subtle Interactive Hint */}
+      <div className="pointer-events-none absolute bottom-3 right-3 rounded-full px-3 py-1 text-[11px] font-medium glass-panel text-slate-600 dark:text-slate-300">
+        Move cursor to explore 3D
+      </div>
+    </div>
+  );
+};
