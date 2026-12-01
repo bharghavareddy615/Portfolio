@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { BrainCircuit, Code2, Cpu } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
+import { DeveloperAvatar } from '../ui/DeveloperAvatar';
 import { GlassCard } from '../ui/GlassCard';
 import { SectionHeading } from '../ui/SectionHeading';
 
@@ -30,10 +31,10 @@ export const AboutSection: React.FC = () => {
         <SectionHeading
           badge="About Me"
           title="Engineering Intelligent & Reliable Systems"
-          subtitle="Focused on building practical AI and software solutions with clean engineering fundamentals."
+          subtitle="Combining academic rigor with practical AI, software, and hardware engineering."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -41,38 +42,48 @@ export const AboutSection: React.FC = () => {
             transition={{ duration: 0.5 }}
             className="lg:col-span-7"
           >
-            <GlassCard className="h-full flex flex-col justify-between">
-              <div className="space-y-4">
-                <p className="text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed">
+            <GlassCard className="h-full p-7 sm:p-8 rounded-3xl flex flex-col justify-between">
+              <div className="space-y-5">
+                <div className="flex items-center gap-4">
+                  <DeveloperAvatar className="h-20 w-20" />
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                      {PERSONAL_INFO.shortName}
+                    </h3>
+                    <p className="text-sm text-emerald-600 dark:text-cyan-400 font-medium">
+                      B.Tech • {PERSONAL_INFO.university}
+                    </p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      {PERSONAL_INFO.location}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-base text-slate-700 dark:text-slate-200 leading-relaxed">
                   {PERSONAL_INFO.bio}
-                </p>
-                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Whether training object detection pipelines for urban civic issues, optimizing EV
-                  charging demand, or architecting desktop reservation systems with SQLite and DSA,
-                  I focus on clarity, correctness, and real-world impact.
                 </p>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-slate-200/70 dark:border-slate-700/60 grid grid-cols-2 sm:grid-cols-3 gap-4">
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className="mt-8 pt-6 border-t border-slate-200/70 dark:border-slate-700/60 grid grid-cols-3 gap-4">
+                <div className="neu-surface rounded-2xl p-3.5">
+                  <p className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Degree
                   </p>
                   <p className="mt-1 font-display font-bold text-slate-900 dark:text-white">
                     B.Tech
                   </p>
                 </div>
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <div className="neu-surface rounded-2xl p-3.5">
+                  <p className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     CGPA
                   </p>
                   <p className="mt-1 font-mono font-bold text-emerald-600 dark:text-cyan-400">
                     {PERSONAL_INFO.cgpa}
                   </p>
                 </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <p className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Career Focus
+                <div className="neu-surface rounded-2xl p-3.5">
+                  <p className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Focus
                   </p>
                   <p className="mt-1 font-display font-bold text-slate-900 dark:text-white">
                     AI &amp; SWE
@@ -93,15 +104,15 @@ export const AboutSection: React.FC = () => {
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
                 >
-                  <GlassCard className="p-5 flex items-start gap-4 hover:-translate-y-0.5">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/12 text-emerald-600 dark:bg-cyan-400/12 dark:text-cyan-300 border border-emerald-500/20 dark:border-cyan-400/25">
+                  <GlassCard className="p-5 rounded-2xl flex items-start gap-4 hover:-translate-y-1">
+                    <div className="neu-surface flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-emerald-600 dark:text-cyan-300">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
                       <h3 className="font-display font-semibold text-slate-900 dark:text-white">
                         {item.title}
                       </h3>
-                      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                         {item.description}
                       </p>
                     </div>

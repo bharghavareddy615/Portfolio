@@ -1,5 +1,6 @@
 import React, { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
+import { OrbitControls } from '@react-three/drei';
 import { useTheme } from '../../context/ThemeContext';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useWebGLSupport } from '../../hooks/useWebGLSupport';
@@ -51,7 +52,7 @@ export const HeroCanvas: React.FC<{ className?: string }> = ({ className = '' })
       >
         <Canvas
           dpr={[1, 2]}
-          camera={{ position: [0.18, 0.5, 6.1], fov: 39 }}
+          camera={{ position: [0.15, 0.45, 5.2], fov: 39 }}
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         >
           {theme === 'light' ? (
@@ -59,12 +60,20 @@ export const HeroCanvas: React.FC<{ className?: string }> = ({ className = '' })
           ) : (
             <DarkNeuralScene reducedMotion={reducedMotion} />
           )}
+          <OrbitControls
+            enableZoom={false}
+            enablePan={false}
+            rotateSpeed={0.65}
+            dampingFactor={0.06}
+            minPolarAngle={Math.PI / 3.4}
+            maxPolarAngle={Math.PI / 1.95}
+          />
         </Canvas>
       </Suspense>
 
       {/* Subtle Interactive Hint */}
-      <div className="pointer-events-none absolute bottom-3 right-3 rounded-full px-3 py-1 text-[11px] font-medium glass-panel text-slate-600 dark:text-slate-300">
-        Move cursor to explore 3D
+      <div className="pointer-events-none absolute bottom-3 right-3 rounded-full px-3.5 py-1.5 text-[11px] font-medium glass-panel text-slate-600 dark:text-slate-300">
+        Drag to rotate • Move cursor
       </div>
     </div>
   );

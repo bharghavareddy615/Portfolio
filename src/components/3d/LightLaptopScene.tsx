@@ -169,6 +169,7 @@ function createGlassTileTexture(id: TechLogoId, label: string): THREE.CanvasText
 }
 
 export const LightLaptopScene: React.FC<LightLaptopSceneProps> = ({ reducedMotion }) => {
+  const rootGroupRef = useRef<THREE.Group>(null);
   const laptopGroupRef = useRef<THREE.Group>(null);
   const orbitGroupRef = useRef<THREE.Group>(null);
   const keycapsRef = useRef<THREE.InstancedMesh>(null);
@@ -220,17 +221,24 @@ export const LightLaptopScene: React.FC<LightLaptopSceneProps> = ({ reducedMotio
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
 
-    // Gentle cursor-responsive 3D camera parallax
-    const targetX = reducedMotion ? 0.18 : state.pointer.x * 0.55 + 0.18;
-    const targetY = reducedMotion ? 0.52 : state.pointer.y * 0.35 + 0.52;
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, 0.05);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, 0.05);
-    camera.lookAt(0, 0.12, 0);
+    // Smooth cursor-responsive parallax on root group (compatible with OrbitControls)
+    if (rootGroupRef.current && !reducedMotion) {
+      rootGroupRef.current.rotation.y = THREE.MathUtils.lerp(
+        rootGroupRef.current.rotation.y,
+        state.pointer.x * 0.22,
+        0.06
+      );
+      rootGroupRef.current.rotation.x = THREE.MathUtils.lerp(
+        rootGroupRef.current.rotation.x,
+        -state.pointer.y * 0.14,
+        0.06
+      );
+    }
 
     // Smooth floating laptop animation
     if (laptopGroupRef.current && !reducedMotion) {
-      laptopGroupRef.current.position.y = Math.sin(t * 1.3) * 0.075 + 0.06;
-      laptopGroupRef.current.rotation.y = -0.28 + Math.sin(t * 0.55) * 0.05;
+      laptopGroupRef.current.position.y = Math.sin(t * 1.3) * 0.08 + 0.04;
+      laptopGroupRef.current.rotation.y = -0.26 + Math.sin(t * 0.55) * 0.05;
       laptopGroupRef.current.rotation.z = Math.cos(t * 0.7) * 0.015;
     }
 
@@ -238,11 +246,11 @@ export const LightLaptopScene: React.FC<LightLaptopSceneProps> = ({ reducedMotio
     if (orbitGroupRef.current && !reducedMotion) {
       orbitGroupRef.current.children.forEach((child, i) => {
         const angle = (i / TECH_TILES.length) * Math.PI * 2 + t * 0.34;
-        const rx = 1.98;
-        const rz = 1.32;
+        const rx = 2.05;
+        const rz = 1.38;
         child.position.set(
           Math.cos(angle) * rx,
-          Math.sin(angle) * 0.32 + Math.sin(t * 1.4 + i) * 0.05,
+          Math.sin(angle) * 0.34 + Math.sin(t * 1.4 + i) * 0.05,
           Math.sin(angle) * rz
         );
         child.lookAt(camera.position);
@@ -298,7 +306,7 @@ export const LightLaptopScene: React.FC<LightLaptopSceneProps> = ({ reducedMotio
   });
 
   return (
-    <group>
+    <group ref={rootGroupRef}>
       {/* Procedural Studio Reflections (zero external HDRI fetch) */}
       <Environment resolution={256}>
         <Lightformer form="rect" intensity={2.2} color="#ffffff" position={[0, 5, 2]} scale={[8, 4, 1]} rotation={[Math.PI / 2, 0, 0]} />
@@ -312,8 +320,8 @@ export const LightLaptopScene: React.FC<LightLaptopSceneProps> = ({ reducedMotio
       <directionalLight position={[-4, 3, -2]} intensity={0.6} color="#a7f3d0" />
       <pointLight position={[2, 1.5, 3]} intensity={0.5} color="#93c5fd" />
 
-      {/* Main Premium Metallic Laptop */}
-      <group ref={laptopGroupRef} rotation={[0.12, -0.28, 0]} position={[0, 0.06, 0]} scale={0.86}>
+      {/* Main Larger Premium Metallic Laptop */}
+      <group ref={laptopGroupRef} rotation={[0.12, -0.26, 0]} position={[0, 0.04, 0]} scale={1.04}>
         {/* Unibody Rounded Aluminum Base */}
         <RoundedBox args={[2.46, 0.068, 1.66]} radius={0.028} smoothness={4} position={[0, 0, 0]}>
           <meshStandardMaterial color="#dce4ec" metalness={0.82} roughness={0.22} />

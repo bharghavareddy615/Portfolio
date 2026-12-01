@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
 interface DarkNeuralSceneProps {
@@ -12,10 +12,10 @@ interface EdgePair {
 }
 
 export const DarkNeuralScene: React.FC<DarkNeuralSceneProps> = ({ reducedMotion }) => {
+  const rootGroupRef = useRef<THREE.Group>(null);
   const globeGroupRef = useRef<THREE.Group>(null);
   const orbitalRingRef = useRef<THREE.Mesh>(null);
   const pulsesRef = useRef<THREE.InstancedMesh>(null);
-  const { camera } = useThree();
 
   // Build Fibonacci sphere nodes, edges, and ambient particles
   const { nodes, edges, lineGeometry, particleGeometry, pulseEdges } = useMemo(() => {
@@ -96,12 +96,19 @@ export const DarkNeuralScene: React.FC<DarkNeuralSceneProps> = ({ reducedMotion 
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
 
-    // Cursor-responsive camera parallax
-    const targetX = reducedMotion ? 0 : state.pointer.x * 0.6;
-    const targetY = reducedMotion ? 0.35 : state.pointer.y * 0.4 + 0.35;
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, 0.05);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, 0.05);
-    camera.lookAt(0, 0.05, 0);
+    // Cursor-responsive parallax on root group (compatible with OrbitControls)
+    if (rootGroupRef.current && !reducedMotion) {
+      rootGroupRef.current.rotation.y = THREE.MathUtils.lerp(
+        rootGroupRef.current.rotation.y,
+        state.pointer.x * 0.25,
+        0.06
+      );
+      rootGroupRef.current.rotation.x = THREE.MathUtils.lerp(
+        rootGroupRef.current.rotation.x,
+        -state.pointer.y * 0.15,
+        0.06
+      );
+    }
 
     if (globeGroupRef.current && !reducedMotion) {
       globeGroupRef.current.rotation.y = t * 0.22;
@@ -130,7 +137,7 @@ export const DarkNeuralScene: React.FC<DarkNeuralSceneProps> = ({ reducedMotion 
   });
 
   return (
-    <group scale={0.86} position={[0, 0.08, 0]}>
+    <group ref={rootGroupRef} scale={0.9} position={[0, 0.06, 0]}>
       {/* Futuristic AI Lighting */}
       <ambientLight intensity={0.45} color="#1e1b4b" />
       <pointLight position={[3, 3, 4]} intensity={2.2} color="#22d3ee" />

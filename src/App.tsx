@@ -2,7 +2,10 @@ import React from 'react';
 import { MotionConfig } from 'framer-motion';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { FloatingNavbar } from './components/ui/FloatingNavbar';
-import { LightBentoHero } from './components/sections/LightBentoHero';
+import { HeroSection } from './components/sections/HeroSection';
+import { AboutSection } from './components/sections/AboutSection';
+import { ProjectsSection } from './components/sections/ProjectsSection';
+import { SkillsSection } from './components/sections/SkillsSection';
 import { EducationSection } from './components/sections/EducationSection';
 import { ExperienceSection } from './components/sections/ExperienceSection';
 import { CertificationsSection } from './components/sections/CertificationsSection';
@@ -21,7 +24,10 @@ const PortfolioContent: React.FC = () => {
     >
       <FloatingNavbar />
       <main>
-        <LightBentoHero />
+        <HeroSection />
+        <AboutSection />
+        <ProjectsSection />
+        <SkillsSection />
         <EducationSection />
         <ExperienceSection />
         <CertificationsSection />
