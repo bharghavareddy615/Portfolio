@@ -34,7 +34,7 @@ export const AboutSection: React.FC = () => {
         <SectionHeading
           badge="About Me"
           title="Engineering Intelligent & Reliable Systems"
-          subtitle="Combining computer science fundamentals with practical AI, software, and networking engineering."
+          subtitle="Combining AI, Data Science, and software fundamentals with practical engineering."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -73,7 +73,7 @@ export const AboutSection: React.FC = () => {
                     Degree
                   </p>
                   <p className="mt-1 font-display font-bold text-slate-900 dark:text-white">
-                    B.Tech • Computer Science
+                    B.Tech • Artificial Intelligence and Data Science
                   </p>
                 </div>
                 <div className="neu-surface rounded-2xl p-4">
