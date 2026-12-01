@@ -37,7 +37,7 @@ export const TechSkillLogo: React.FC<{ skill: string }> = ({ skill }) => {
     case 'Git':
       return <GitBranch className="h-4 w-4 shrink-0 text-orange-600" />;
     case 'GitHub':
-      return <GithubIcon className="h-4 w-4 shrink-0 text-slate-800" />;
+      return <GithubIcon className="h-4 w-4 shrink-0 text-slate-800 dark:text-slate-100" />;
     case 'SQL':
       return <Database className="h-4 w-4 shrink-0 text-cyan-600" />;
     case 'Computer Networks':

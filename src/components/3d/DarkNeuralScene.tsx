@@ -97,8 +97,8 @@ export const DarkNeuralScene: React.FC<DarkNeuralSceneProps> = ({ reducedMotion 
     const t = state.clock.getElapsedTime();
 
     // Cursor-responsive camera parallax
-    const targetX = reducedMotion ? 0 : state.pointer.x * 0.7;
-    const targetY = reducedMotion ? 0.25 : state.pointer.y * 0.45 + 0.25;
+    const targetX = reducedMotion ? 0 : state.pointer.x * 0.6;
+    const targetY = reducedMotion ? 0.35 : state.pointer.y * 0.4 + 0.35;
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, 0.05);
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, 0.05);
     camera.lookAt(0, 0.05, 0);
@@ -106,7 +106,7 @@ export const DarkNeuralScene: React.FC<DarkNeuralSceneProps> = ({ reducedMotion 
     if (globeGroupRef.current && !reducedMotion) {
       globeGroupRef.current.rotation.y = t * 0.22;
       globeGroupRef.current.rotation.x = Math.sin(t * 0.35) * 0.1;
-      globeGroupRef.current.position.y = 0.2 + Math.sin(t * 1.1) * 0.06;
+      globeGroupRef.current.position.y = 0.22 + Math.sin(t * 1.1) * 0.05;
     }
 
     if (orbitalRingRef.current && !reducedMotion) {
@@ -130,7 +130,7 @@ export const DarkNeuralScene: React.FC<DarkNeuralSceneProps> = ({ reducedMotion 
   });
 
   return (
-    <group>
+    <group scale={0.86} position={[0, 0.08, 0]}>
       {/* Futuristic AI Lighting */}
       <ambientLight intensity={0.45} color="#1e1b4b" />
       <pointLight position={[3, 3, 4]} intensity={2.2} color="#22d3ee" />

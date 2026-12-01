@@ -3,10 +3,10 @@ import React from 'react';
 export const DeveloperAvatar: React.FC<{ className?: string }> = ({ className = 'h-20 w-20' }) => (
   <div className={`relative shrink-0 ${className}`}>
     {/* Soft 3D Glow Halo */}
-    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-emerald-400/30 via-teal-300/20 to-blue-400/30 blur-md" />
+    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-emerald-400/30 via-teal-300/20 to-blue-400/30 dark:from-cyan-400/35 dark:via-violet-500/25 dark:to-blue-500/30 blur-md" />
     <svg
       viewBox="0 0 120 120"
-      className="relative h-full w-full rounded-2xl border border-white/90 bg-gradient-to-br from-emerald-50 via-white to-sky-50 shadow-md"
+      className="relative h-full w-full rounded-2xl border border-white/90 dark:border-cyan-400/35 bg-gradient-to-br from-emerald-50 via-white to-sky-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-950 shadow-md"
       aria-label="3D styled developer avatar"
     >
       <defs>

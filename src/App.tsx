@@ -3,11 +3,7 @@ import { MotionConfig } from 'framer-motion';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { FloatingNavbar } from './components/ui/FloatingNavbar';
 import { LightBentoHero } from './components/sections/LightBentoHero';
-import { HeroSection } from './components/sections/HeroSection';
-import { AboutSection } from './components/sections/AboutSection';
 import { EducationSection } from './components/sections/EducationSection';
-import { SkillsSection } from './components/sections/SkillsSection';
-import { ProjectsSection } from './components/sections/ProjectsSection';
 import { ExperienceSection } from './components/sections/ExperienceSection';
 import { CertificationsSection } from './components/sections/CertificationsSection';
 import { ResumeSection } from './components/sections/ResumeSection';
@@ -25,28 +21,12 @@ const PortfolioContent: React.FC = () => {
     >
       <FloatingNavbar />
       <main>
-        {theme === 'light' ? (
-          <>
-            <LightBentoHero />
-            <EducationSection />
-            <ExperienceSection />
-            <CertificationsSection />
-            <ResumeSection />
-            <ContactSection />
-          </>
-        ) : (
-          <>
-            <HeroSection />
-            <AboutSection />
-            <EducationSection />
-            <SkillsSection />
-            <ProjectsSection />
-            <ExperienceSection />
-            <CertificationsSection />
-            <ResumeSection />
-            <ContactSection />
-          </>
-        )}
+        <LightBentoHero />
+        <EducationSection />
+        <ExperienceSection />
+        <CertificationsSection />
+        <ResumeSection />
+        <ContactSection />
       </main>
       <Footer />
     </div>
