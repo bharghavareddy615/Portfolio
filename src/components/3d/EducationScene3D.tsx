@@ -18,8 +18,14 @@ function createBookSpineTexture(label: string, bg: string, textColor: string): T
   if (ctx) {
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, 256, 64);
+
+    // Subtle embossed gold/silver accent lines on spine ends
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+    ctx.fillRect(14, 8, 6, 48);
+    ctx.fillRect(236, 8, 6, 48);
+
     ctx.fillStyle = textColor;
-    ctx.font = '700 24px Inter, system-ui, sans-serif';
+    ctx.font = '700 22px Inter, system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(label, 128, 33);
@@ -28,6 +34,79 @@ function createBookSpineTexture(label: string, bg: string, textColor: string): T
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
+
+interface RealisticBookProps {
+  position: [number, number, number];
+  rotationY: number;
+  width: number;
+  depth: number;
+  height: number;
+  coverColor: string;
+  spineTexture: THREE.CanvasTexture;
+}
+
+const RealisticBook: React.FC<RealisticBookProps> = ({
+  position,
+  rotationY,
+  width,
+  depth,
+  height,
+  coverColor,
+  spineTexture,
+}) => {
+  const coverThickness = 0.032;
+  const pageHeight = height - coverThickness * 2;
+
+  return (
+    <group position={position} rotation={[0, rotationY, 0]}>
+      {/* Bottom Hardcover */}
+      <RoundedBox
+        args={[width, coverThickness, depth]}
+        radius={0.014}
+        smoothness={3}
+        position={[0, -height / 2 + coverThickness / 2, 0]}
+      >
+        <meshStandardMaterial color={coverColor} roughness={0.32} metalness={0.18} />
+      </RoundedBox>
+
+      {/* Top Hardcover */}
+      <RoundedBox
+        args={[width, coverThickness, depth]}
+        radius={0.014}
+        smoothness={3}
+        position={[0, height / 2 - coverThickness / 2, 0]}
+      >
+        <meshStandardMaterial color={coverColor} roughness={0.32} metalness={0.18} />
+      </RoundedBox>
+
+      {/* Cream White Pages Block (recessed slightly from cover edges) */}
+      <RoundedBox
+        args={[width - 0.06, pageHeight, depth - 0.05]}
+        radius={0.01}
+        smoothness={2}
+        position={[0.015, 0, -0.015]}
+      >
+        <meshStandardMaterial color="#f5f2e9" roughness={0.78} metalness={0.02} />
+      </RoundedBox>
+
+      {/* Rounded Front Spine */}
+      <RoundedBox
+        args={[width, height, 0.06]}
+        radius={0.025}
+        smoothness={4}
+        position={[0, 0, depth / 2 - 0.02]}
+      >
+        <meshStandardMaterial color={coverColor} roughness={0.3} metalness={0.2} />
+      </RoundedBox>
+
+      {/* Spine Label */}
+      <mesh position={[0, 0, depth / 2 + 0.012]}>
+        <planeGeometry args={[width * 0.86, height * 0.72]} />
+        <meshBasicMaterial map={spineTexture} />
+      </mesh>
+    </group>
+  );
+};
 
 export const EducationScene3D: React.FC<EducationScene3DProps> = ({
   scrollProgress,
@@ -46,24 +125,24 @@ export const EducationScene3D: React.FC<EducationScene3DProps> = ({
   const spineTextures = useMemo(
     () => [
       createBookSpineTexture('B.Tech', isDark ? '#0891b2' : '#10b981', '#ffffff'),
-      createBookSpineTexture('Intermediate', isDark ? '#334155' : '#f1f5f9', isDark ? '#e2e8f0' : '#0f172a'),
-      createBookSpineTexture('Schooling', isDark ? '#4c1d95' : '#fde68a', isDark ? '#e9d5ff' : '#1e293b'),
+      createBookSpineTexture('Intermediate', isDark ? '#334155' : '#e2e8f0', isDark ? '#e2e8f0' : '#0f172a'),
+      createBookSpineTexture('Schooling', isDark ? '#4c1d95' : '#f5d08a', isDark ? '#e9d5ff' : '#1e293b'),
     ],
     [isDark]
   );
 
-  // Curved 3D Emerald/Cyan Glass Timeline Ribbon (CatmullRomCurve3)
+  // Curved 3D Emerald/Cyan Glass Timeline Ribbon pushed cleanly behind cards (z <= -1.2)
   const ribbonGeometry = useMemo(() => {
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.6, 1.35, -0.5),
-      new THREE.Vector3(2.2, 1.25, -0.9),
-      new THREE.Vector3(3.1, 0.55, -0.2),
-      new THREE.Vector3(0.4, 0.05, 0.2),
-      new THREE.Vector3(2.7, -0.55, -0.7),
-      new THREE.Vector3(1.8, -1.25, -0.2),
-      new THREE.Vector3(-0.3, -1.38, 0.35),
+      new THREE.Vector3(-0.4, 1.45, -1.3),
+      new THREE.Vector3(2.3, 1.3, -1.8),
+      new THREE.Vector3(3.15, 0.55, -1.25),
+      new THREE.Vector3(0.35, 0.0, -1.15),
+      new THREE.Vector3(2.85, -0.55, -1.7),
+      new THREE.Vector3(1.9, -1.25, -1.35),
+      new THREE.Vector3(-0.2, -1.42, -0.85),
     ]);
-    return new THREE.TubeGeometry(curve, 96, 0.065, 16, false);
+    return new THREE.TubeGeometry(curve, 110, 0.06, 16, false);
   }, []);
 
   useEffect(() => {
@@ -76,41 +155,43 @@ export const EducationScene3D: React.FC<EducationScene3DProps> = ({
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
 
-    // Scroll-driven 3D camera movement along the timeline
-    const targetCamY = reducedMotion ? 0.1 : 0.65 - scrollProgress * 1.25;
-    const targetCamX = reducedMotion ? 0.2 : -0.15 + Math.sin(scrollProgress * Math.PI) * 0.45;
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetCamY, 0.07);
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetCamX, 0.07);
-    camera.lookAt(0.35, targetCamY * 0.45, 0);
+    // Smooth scroll-driven 3D camera movement along the timeline
+    const targetCamY = reducedMotion ? 0.05 : 0.45 - scrollProgress * 0.9;
+    const targetCamX = reducedMotion ? 0.0 : -0.1 + Math.sin(scrollProgress * Math.PI) * 0.35;
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetCamY, 0.06);
+    camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetCamX, 0.06);
+    camera.lookAt(0.15, targetCamY * 0.35, -0.2);
 
-    // Mouse-responsive parallax
+    // Subtle mouse-responsive parallax
     if (rootRef.current && !reducedMotion) {
       rootRef.current.rotation.y = THREE.MathUtils.lerp(
         rootRef.current.rotation.y,
-        state.pointer.x * 0.14,
+        state.pointer.x * 0.12,
         0.05
       );
       rootRef.current.rotation.x = THREE.MathUtils.lerp(
         rootRef.current.rotation.x,
-        -state.pointer.y * 0.08,
+        -state.pointer.y * 0.07,
         0.05
       );
     }
 
-    // Gentle floating graduation cap & orbit rings
+    // Natural floating graduation cap above the B.Tech book
     if (capRef.current && !reducedMotion) {
-      capRef.current.position.y = 0.72 + Math.sin(t * 1.5) * 0.035;
-      capRef.current.rotation.y = -0.35 + Math.sin(t * 0.6) * 0.08;
-    }
-    if (orbitRef.current && !reducedMotion) {
-      orbitRef.current.rotation.y = t * 0.35;
+      capRef.current.position.y = 0.42 + Math.sin(t * 1.45) * 0.045;
+      capRef.current.rotation.y = -0.32 + Math.sin(t * 0.55) * 0.08;
+      capRef.current.rotation.z = -0.06 + Math.cos(t * 0.8) * 0.025;
     }
 
-    // Highlight active timeline node
+    if (orbitRef.current && !reducedMotion) {
+      orbitRef.current.rotation.y = t * 0.32;
+    }
+
+    // Active milestone node pulse
     nodeRefs.current.forEach((node, idx) => {
       if (!node) return;
       const isActive = idx === activeIndex;
-      const targetScale = isActive ? 1.45 + (reducedMotion ? 0 : Math.sin(t * 3.2) * 0.12) : 0.9;
+      const targetScale = isActive ? 1.45 + (reducedMotion ? 0 : Math.sin(t * 3.0) * 0.12) : 0.88;
       node.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.12);
     });
   });
@@ -119,118 +200,116 @@ export const EducationScene3D: React.FC<EducationScene3DProps> = ({
   const secondaryColor = isDark ? '#8b5cf6' : '#fbbf24';
 
   return (
-    <group ref={rootRef}>
+    <group ref={rootRef} scale={0.9}>
       <Environment resolution={128}>
-        <Lightformer form="rect" intensity={2} color="#ffffff" position={[0, 5, 3]} scale={[8, 4, 1]} rotation={[Math.PI / 2, 0, 0]} />
-        <Lightformer form="rect" intensity={1.3} color={isDark ? '#22d3ee' : '#a7f3d0'} position={[-5, 2, 2]} scale={[5, 4, 1]} rotation={[0, Math.PI / 3, 0]} />
+        <Lightformer form="rect" intensity={2.2} color="#ffffff" position={[0, 5, 3]} scale={[8, 4, 1]} rotation={[Math.PI / 2, 0, 0]} />
+        <Lightformer form="rect" intensity={1.4} color={isDark ? '#22d3ee' : '#a7f3d0'} position={[-5, 2, 2]} scale={[5, 4, 1]} rotation={[0, Math.PI / 3, 0]} />
+        <Lightformer form="rect" intensity={1.1} color="#fef3c7" position={[4, 2, 3]} scale={[4, 3, 1]} rotation={[0, -Math.PI / 3, 0]} />
       </Environment>
 
       <ambientLight intensity={isDark ? 0.55 : 0.85} />
-      <directionalLight position={[4, 6, 5]} intensity={1.25} color="#ffffff" />
-      <pointLight position={[-2.2, 1.5, 2]} intensity={1.1} color={accentColor} />
+      <directionalLight position={[4, 6, 5]} intensity={1.3} color="#ffffff" />
+      <pointLight position={[-2.2, 1.5, 2.2]} intensity={1.0} color={accentColor} />
 
-      {/* LEFT: 3D Books Stack + Graduation Cap + Glowing Orbit Rings on Pedestal */}
-      <group position={[-2.15, -0.35, 0.3]}>
-        {/* Pedestal */}
-        <mesh position={[0, -0.95, 0]}>
-          <cylinderGeometry args={[1.15, 1.25, 0.16, 48]} />
+      {/* LEFT: Realistic 3D Books Stack + Floating Graduation Cap + Glowing Orbit Rings */}
+      <group position={[-2.25, -0.35, 0.2]}>
+        {/* Sleek Circular Pedestal */}
+        <mesh position={[0, -0.98, 0]}>
+          <cylinderGeometry args={[1.18, 1.28, 0.15, 48]} />
           <meshStandardMaterial
-            color={isDark ? '#0f172a' : '#e2ece7'}
-            metalness={0.45}
-            roughness={0.25}
+            color={isDark ? '#0f172a' : '#e6efea'}
+            metalness={0.5}
+            roughness={0.22}
           />
         </mesh>
-        <mesh position={[0, -0.86, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[1.16, 0.018, 12, 64]} />
-          <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={1.1} />
+        <mesh position={[0, -0.9, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[1.19, 0.016, 12, 64]} />
+          <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={1.15} />
         </mesh>
 
         {/* Bottom Book: Schooling */}
-        <group position={[0, -0.66, 0]} rotation={[0, 0.14, 0]}>
-          <RoundedBox args={[1.45, 0.28, 1.05]} radius={0.04} smoothness={3}>
-            <meshStandardMaterial color={isDark ? '#4c1d95' : '#fde68a'} roughness={0.35} />
-          </RoundedBox>
-          <mesh position={[0, 0, 0.53]}>
-            <planeGeometry args={[1.28, 0.22]} />
-            <meshBasicMaterial map={spineTextures[2]} />
-          </mesh>
-        </group>
+        <RealisticBook
+          position={[0, -0.74, 0]}
+          rotationY={0.14}
+          width={1.48}
+          depth={1.04}
+          height={0.26}
+          coverColor={isDark ? '#4c1d95' : '#f5d08a'}
+          spineTexture={spineTextures[2]}
+        />
 
         {/* Middle Book: Intermediate */}
-        <group position={[-0.04, -0.34, 0.02]} rotation={[0, -0.1, 0]}>
-          <RoundedBox args={[1.38, 0.26, 0.98]} radius={0.04} smoothness={3}>
-            <meshStandardMaterial color={isDark ? '#334155' : '#f1f5f9'} roughness={0.35} />
-          </RoundedBox>
-          <mesh position={[0, 0, 0.495]}>
-            <planeGeometry args={[1.2, 0.2]} />
-            <meshBasicMaterial map={spineTextures[1]} />
-          </mesh>
-        </group>
+        <RealisticBook
+          position={[-0.04, -0.45, 0.02]}
+          rotationY={-0.1}
+          width={1.4}
+          depth={0.98}
+          height={0.25}
+          coverColor={isDark ? '#334155' : '#e2e8f0'}
+          spineTexture={spineTextures[1]}
+        />
 
         {/* Top Book: B.Tech */}
-        <group position={[0.03, -0.02, 0]} rotation={[0, 0.08, 0]}>
-          <RoundedBox args={[1.32, 0.26, 0.92]} radius={0.04} smoothness={3}>
-            <meshStandardMaterial color={isDark ? '#0891b2' : '#10b981'} roughness={0.28} metalness={0.15} />
-          </RoundedBox>
-          <mesh position={[0, 0, 0.465]}>
-            <planeGeometry args={[1.16, 0.2]} />
-            <meshBasicMaterial map={spineTextures[0]} />
-          </mesh>
-        </group>
+        <RealisticBook
+          position={[0.03, -0.17, 0]}
+          rotationY={0.08}
+          width={1.34}
+          depth={0.92}
+          height={0.25}
+          coverColor={isDark ? '#0891b2' : '#10b981'}
+          spineTexture={spineTextures[0]}
+        />
 
-        {/* Graduation Cap */}
-        <group ref={capRef} position={[0.02, 0.72, 0]} rotation={[0.12, -0.35, -0.08]}>
-          {/* Skullcap */}
+        {/* Floating Graduation Cap above the B.Tech Book */}
+        <group ref={capRef} position={[0.02, 0.42, 0]} rotation={[0.14, -0.32, -0.06]}>
           <mesh position={[0, -0.1, 0]}>
-            <cylinderGeometry args={[0.38, 0.42, 0.24, 24]} />
-            <meshStandardMaterial color="#1e293b" roughness={0.45} />
+            <cylinderGeometry args={[0.36, 0.4, 0.22, 24]} />
+            <meshStandardMaterial color="#1e293b" roughness={0.42} metalness={0.15} />
           </mesh>
-          {/* Mortarboard */}
-          <RoundedBox args={[1.05, 0.055, 1.05]} radius={0.02} smoothness={2} position={[0, 0.05, 0]}>
-            <meshStandardMaterial color="#0f172a" roughness={0.35} metalness={0.2} />
+          <RoundedBox args={[1.02, 0.05, 1.02]} radius={0.018} smoothness={3} position={[0, 0.04, 0]}>
+            <meshStandardMaterial color="#0f172a" roughness={0.32} metalness={0.25} />
           </RoundedBox>
-          {/* Gold Button & Tassel */}
-          <mesh position={[0, 0.09, 0]}>
-            <sphereGeometry args={[0.045, 12, 12]} />
-            <meshStandardMaterial color="#fbbf24" emissive="#f59e0b" emissiveIntensity={0.6} />
+          <mesh position={[0, 0.075, 0]}>
+            <sphereGeometry args={[0.042, 12, 12]} />
+            <meshStandardMaterial color="#fbbf24" emissive="#f59e0b" emissiveIntensity={0.65} />
           </mesh>
-          <mesh position={[0.38, -0.1, 0.38]} rotation={[0, 0, 0.2]}>
-            <cylinderGeometry args={[0.015, 0.035, 0.36, 10]} />
+          <mesh position={[0.36, -0.1, 0.36]} rotation={[0, 0, 0.2]}>
+            <cylinderGeometry args={[0.014, 0.032, 0.34, 10]} />
             <meshStandardMaterial color="#fbbf24" emissive="#f59e0b" emissiveIntensity={0.5} />
           </mesh>
         </group>
 
-        {/* Glowing Orbit Rings around Books */}
-        <group ref={orbitRef} position={[0, -0.15, 0]}>
-          <mesh rotation={[1.2, 0.35, 0]}>
-            <torusGeometry args={[1.28, 0.012, 12, 80]} />
+        {/* Thin Glowing Orbit Rings */}
+        <group ref={orbitRef} position={[0, -0.25, 0]}>
+          <mesh rotation={[1.22, 0.35, 0]}>
+            <torusGeometry args={[1.25, 0.01, 12, 80]} />
             <meshStandardMaterial color={secondaryColor} emissive={secondaryColor} emissiveIntensity={1.1} transparent opacity={0.7} />
           </mesh>
-          <mesh rotation={[1.35, -0.4, 0.2]}>
-            <torusGeometry args={[1.4, 0.008, 12, 80]} />
-            <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={0.9} transparent opacity={0.55} />
+          <mesh rotation={[1.36, -0.4, 0.2]}>
+            <torusGeometry args={[1.36, 0.007, 12, 80]} />
+            <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={0.95} transparent opacity={0.55} />
           </mesh>
         </group>
       </group>
 
-      {/* RIGHT: Curved 3D Emerald/Cyan Glass Timeline Ribbon + Vertical Stem & Glowing Nodes */}
-      <group position={[0.45, 0, 0]}>
+      {/* RIGHT/BACKGROUND: Curved 3D Emerald/Cyan Glass Timeline Ribbon (strictly behind cards) */}
+      <group position={[0.5, 0, 0]}>
         <mesh geometry={ribbonGeometry}>
           <meshStandardMaterial
             color={accentColor}
             emissive={accentColor}
-            emissiveIntensity={isDark ? 0.55 : 0.32}
+            emissiveIntensity={isDark ? 0.5 : 0.3}
             metalness={0.35}
-            roughness={0.18}
+            roughness={0.16}
             transparent
-            opacity={0.58}
+            opacity={0.5}
           />
         </mesh>
 
         {/* Vertical Timeline Stem */}
-        <mesh position={[-0.75, 0, 0.1]}>
-          <cylinderGeometry args={[0.02, 0.02, 2.55, 16]} />
-          <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={0.7} />
+        <mesh position={[-0.78, 0, -0.45]}>
+          <cylinderGeometry args={[0.018, 0.018, 2.55, 16]} />
+          <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={0.65} />
         </mesh>
 
         {/* 3 Glowing Milestone Nodes */}
@@ -240,9 +319,9 @@ export const EducationScene3D: React.FC<EducationScene3DProps> = ({
             ref={(el) => {
               nodeRefs.current[idx] = el;
             }}
-            position={[-0.75, yPos, 0.12]}
+            position={[-0.78, yPos, -0.42]}
           >
-            <sphereGeometry args={[0.09, 16, 16]} />
+            <sphereGeometry args={[0.085, 16, 16]} />
             <meshStandardMaterial
               color="#ffffff"
               emissive={idx === activeIndex ? secondaryColor : accentColor}
@@ -253,13 +332,13 @@ export const EducationScene3D: React.FC<EducationScene3DProps> = ({
         ))}
 
         {/* Glowing Base Ring */}
-        <mesh position={[1.15, -1.42, -0.25]} rotation={[-Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[1.95, 0.028, 16, 80]} />
-          <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={0.95} transparent opacity={0.65} />
+        <mesh position={[1.15, -1.45, -1.1]} rotation={[-Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[1.95, 0.025, 16, 80]} />
+          <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={0.9} transparent opacity={0.55} />
         </mesh>
       </group>
 
-      <ContactShadows position={[0, -1.48, 0]} opacity={0.28} scale={9} blur={2.4} far={3} />
+      <ContactShadows position={[0, -1.48, 0]} opacity={0.28} scale={10} blur={2.5} far={3} />
     </group>
   );
 };

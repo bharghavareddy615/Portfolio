@@ -75,9 +75,9 @@ export const EducationSection: React.FC = () => {
     <section
       id="education"
       ref={sectionRef}
-      className="relative py-24 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
-      {/* Background 3D Canvas on Desktop (Curved Emerald Glass Timeline, Books & Graduation Cap) */}
+      {/* Background 3D Canvas on Desktop (wider camera framing so no 3D object clips) */}
       {webglSupported && (
         <div
           aria-hidden="true"
@@ -86,7 +86,7 @@ export const EducationSection: React.FC = () => {
           <Suspense fallback={null}>
             <Canvas
               dpr={[1, 1.75]}
-              camera={{ position: [0, 0.35, 6.2], fov: 40 }}
+              camera={{ position: [0, 0.25, 7.1], fov: 38 }}
               gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
             >
               <EducationScene3D
@@ -131,7 +131,7 @@ export const EducationSection: React.FC = () => {
                 <Suspense fallback={null}>
                   <Canvas
                     dpr={[1, 1.5]}
-                    camera={{ position: [-1.1, 0.2, 4.4], fov: 42 }}
+                    camera={{ position: [-1.35, 0.15, 4.9], fov: 42 }}
                     gl={{ antialias: true, alpha: true }}
                   >
                     <EducationScene3D
@@ -145,12 +145,12 @@ export const EducationSection: React.FC = () => {
               </div>
             )}
 
-            {/* Desktop spacer where 3D Books + Graduation Cap sit in the background Canvas */}
-            <div className="hidden lg:block h-72" aria-hidden="true" />
+            {/* Desktop spacer where 3D Books + Floating Graduation Cap sit */}
+            <div className="hidden lg:block h-80" aria-hidden="true" />
           </div>
 
-          {/* Right Column: Floating Glass Institution Cards */}
-          <div className="lg:col-span-8 space-y-5">
+          {/* Right Column: Floating Glass Institution Cards with Blended Enlarged Campus Images */}
+          <div className="lg:col-span-8 space-y-6">
             {EDUCATION_LIST.map((edu, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -161,7 +161,8 @@ export const EducationSection: React.FC = () => {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.5, delay: idx * 0.08 }}
                   onMouseEnter={() => setActiveIndex(idx)}
-                  className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4"
+                  onClick={() => setActiveIndex(idx)}
+                  className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 cursor-pointer"
                 >
                   {/* Date Pill + Glowing Node Indicator */}
                   <div className="sm:w-44 shrink-0 flex items-center gap-2.5">
@@ -184,17 +185,41 @@ export const EducationSection: React.FC = () => {
                     />
                   </div>
 
-                  {/* Floating Glass Institution Card */}
+                  {/* Floating Glass Card with Seamless Blended Campus Image */}
                   <div
-                    className={`flex-1 glass-panel rounded-3xl p-3 sm:p-4 transition-all duration-400 ${
+                    style={{
+                      transform: reducedMotion
+                        ? undefined
+                        : isActive
+                          ? 'perspective(1200px) rotateY(-1.2deg) scale(1.018)'
+                          : 'perspective(1200px) rotateY(0deg) scale(1)',
+                    }}
+                    className={`relative flex-1 overflow-hidden rounded-3xl border transition-all duration-500 backdrop-blur-2xl ${
                       isActive
-                        ? 'scale-[1.015] border-emerald-400/60 dark:border-cyan-400/55 shadow-xl'
-                        : 'opacity-95 hover:opacity-100'
+                        ? 'bg-white/78 dark:bg-slate-900/72 border-emerald-400/65 dark:border-cyan-400/60 shadow-[0_24px_54px_-14px_rgba(16,185,129,0.22)] dark:shadow-[0_24px_54px_-14px_rgba(34,211,238,0.24)]'
+                        : 'bg-white/62 dark:bg-slate-900/58 border-white/85 dark:border-slate-700/50 shadow-lg opacity-95 hover:opacity-100'
                     }`}
                   >
-                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                    {/* Enlarged Right-Side Campus Photo Blended Seamlessly via Soft Gradients */}
+                    <div
+                      aria-hidden="true"
+                      className="hidden md:block pointer-events-none absolute inset-y-0 right-0 w-64 xl:w-72 overflow-hidden"
+                    >
+                      <img
+                        src={edu.campusImage}
+                        alt=""
+                        className="h-full w-full object-cover transition-transform duration-700"
+                        style={{ transform: isActive ? 'scale(1.04)' : 'scale(1)' }}
+                      />
+                      {/* Soft Horizontal & Edge Gradient Blend */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-white via-white/75 to-transparent dark:from-slate-900 dark:via-slate-900/75 dark:to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-white/30 via-transparent to-white/25 dark:from-slate-900/40 dark:to-slate-900/25" />
+                    </div>
+
+                    {/* Foreground Card Content */}
+                    <div className="relative z-10 flex items-center gap-4 p-4 sm:p-5 md:pr-56 xl:pr-64">
                       {/* Verified Institution Logo */}
-                      <div className="h-20 w-20 sm:h-24 sm:w-24 shrink-0 rounded-2xl bg-white p-1.5 shadow-sm border border-slate-100 flex items-center justify-center overflow-hidden">
+                      <div className="h-20 w-20 sm:h-24 sm:w-24 shrink-0 rounded-2xl bg-white/95 p-1.5 shadow-sm border border-white flex items-center justify-center overflow-hidden">
                         <img
                           src={edu.logo}
                           alt={`${edu.institution} logo`}
@@ -203,7 +228,7 @@ export const EducationSection: React.FC = () => {
                       </div>
 
                       {/* Institution Details */}
-                      <div className="flex-1 min-w-0 space-y-1.5 py-1">
+                      <div className="flex-1 min-w-0 space-y-1.5">
                         <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
                           {edu.institution}
                         </h3>
@@ -222,14 +247,14 @@ export const EducationSection: React.FC = () => {
 
                         <div className="pt-1 flex flex-wrap items-center gap-2">
                           {edu.status && (
-                            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold bg-emerald-500/12 text-emerald-700 border border-emerald-500/25 dark:bg-cyan-400/15 dark:text-cyan-300 dark:border-cyan-400/30">
+                            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold bg-emerald-500/14 text-emerald-700 border border-emerald-500/25 dark:bg-cyan-400/15 dark:text-cyan-300 dark:border-cyan-400/30">
                               <Sparkles className="h-3 w-3" />
                               {edu.status}
                             </span>
                           )}
 
                           {edu.percentage !== undefined && (
-                            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold bg-emerald-500/12 text-emerald-700 border border-emerald-500/25 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-400/30">
+                            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold bg-emerald-500/14 text-emerald-700 border border-emerald-500/25 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-400/30">
                               <Award className="h-3 w-3" />
                               <span>Percentage:</span>
                               <AnimatedPercentage
@@ -240,19 +265,6 @@ export const EducationSection: React.FC = () => {
                             </span>
                           )}
                         </div>
-                      </div>
-
-                      {/* Original Campus Photo */}
-                      <div className="hidden md:block relative h-28 w-44 xl:w-52 shrink-0 rounded-2xl overflow-hidden border border-white/70 dark:border-cyan-400/20 shadow-sm">
-                        <img
-                          src={edu.campusImage}
-                          alt={`${edu.institution} campus`}
-                          className="h-full w-full object-cover"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/30 via-transparent to-transparent dark:from-slate-950/35"
-                        />
                       </div>
                     </div>
                   </div>
