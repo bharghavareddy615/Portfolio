@@ -40,6 +40,53 @@ export const PERSONAL_INFO = {
   resumeUrl: 'https://docs.google.com/document/d/1IMJQlIbaBpHIKW2hsxOmm1_Vcjc-FXBx/edit?usp=sharing&ouid=117526699114029754976&rtpof=true&sd=true',
 };
 
+export interface EducationItem {
+  id: string;
+  institution: string;
+  degree: string;
+  period: string;
+  location?: string;
+  status?: string;
+  percentage?: number;
+  percentageDecimals?: number;
+  logo: string;
+  campusImage: string;
+}
+
+export const EDUCATION_LIST: EducationItem[] = [
+  {
+    id: 'amrita',
+    institution: 'Amrita Vishwa Vidyapeetham',
+    degree: 'Bachelor of Technology (B.Tech)',
+    period: '2025 – Present',
+    location: 'Amaravati, Andhra Pradesh',
+    status: 'Currently Pursuing',
+    logo: '/education/amrita-logo.jpg',
+    campusImage: '/education/amrita-campus.jpg',
+  },
+  {
+    id: 'narayana',
+    institution: 'Narayana Junior College',
+    degree: 'Intermediate (MPC)',
+    period: 'June 2023 – May 2025',
+    percentage: 96.9,
+    percentageDecimals: 1,
+    logo: '/education/narayana-logo.jpg',
+    campusImage: '/education/narayana-campus.jpg',
+  },
+  {
+    id: 'good-shepherd',
+    institution: 'Good Shepherd E.M. High School',
+    degree: 'Secondary Education (Class X)',
+    period: 'June 2010 – April 2023',
+    location: 'Nandyal, Andhra Pradesh',
+    percentage: 96.16,
+    percentageDecimals: 2,
+    logo: '/education/good-shepherd-logo.jpg',
+    campusImage: '/education/good-shepherd-campus.jpg',
+  },
+];
+
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'Programming & Core CS',
