@@ -5,6 +5,9 @@ export interface ProjectItem {
   description: string;
   techStack: string[];
   githubUrl: string;
+  coverImage: string;
+  isConceptualCover?: boolean;
+  hasDirectRepo?: boolean;
   liveUrl?: string;
 }
 
@@ -73,7 +76,10 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     description:
       'YOLO-based urban community issue detection system designed to identify and surface civic infrastructure issues from visual inputs.',
     techStack: ['Python', 'YOLO', 'Computer Vision', 'Machine Learning'],
-    githubUrl: 'https://github.com/bharghavareddy615',
+    githubUrl: 'https://github.com/bharghavareddy615/CivicSense',
+    coverImage: '/projects/civicsense.jpg',
+    isConceptualCover: true,
+    hasDirectRepo: true,
   },
   {
     id: 'nexflight',
@@ -82,7 +88,10 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     description:
       'Airline Reservation System built using Python, Data Structures and Algorithms, SQLite for persistent storage, and customtkinter for the desktop interface.',
     techStack: ['Python', 'DSA', 'SQLite', 'customtkinter'],
-    githubUrl: 'https://github.com/bharghavareddy615',
+    githubUrl: 'https://github.com/bharghavareddy615/NexFlight-Airline-Reservation-System',
+    coverImage: '/projects/nexflight.jpg',
+    isConceptualCover: true,
+    hasDirectRepo: true,
   },
   {
     id: 'ev-charging-intelligence',
@@ -91,7 +100,10 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     description:
       'EV demand forecasting and charging optimization project focused on modeling charging demand patterns and improving resource allocation.',
     techStack: ['Python', 'Machine Learning', 'Streamlit', 'Data Analysis'],
-    githubUrl: 'https://github.com/bharghavareddy615',
+    githubUrl: 'https://github.com/bharghavareddy615/EV-Charging-2.0',
+    coverImage: '/projects/ev-charging.jpg',
+    isConceptualCover: true,
+    hasDirectRepo: true,
   },
   {
     id: 'smart-street-light',
@@ -101,6 +113,9 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       'Arduino Uno R3 based smart street lighting project engineered for automated illumination control.',
     techStack: ['Arduino Uno R3', 'Embedded C/C++', 'Sensors'],
     githubUrl: 'https://github.com/bharghavareddy615',
+    coverImage: '/projects/smart-street-light.jpg',
+    isConceptualCover: true,
+    hasDirectRepo: false,
   },
 ];
 
