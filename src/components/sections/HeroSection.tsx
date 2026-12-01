@@ -53,7 +53,7 @@ export const HeroSection: React.FC = () => {
             className="text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-lg"
           >
             B.Tech student crafting intelligent systems across computer vision, machine learning,
-            algorithms, and embedded hardware with a focus on clarity and engineering rigor.
+            algorithms, and software development with a focus on clarity and engineering rigor.
           </motion.p>
 
           {/* Claymorphic & Frosted Glass CTAs */}

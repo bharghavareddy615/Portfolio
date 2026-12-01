@@ -31,7 +31,7 @@ export const PERSONAL_INFO = {
   university: 'Amrita Vishwa Vidyapeetham',
   cgpa: '9.16',
   careerFocus: 'AI Engineering and Software Engineering',
-  bio: 'I am a B.Tech student at Amrita Vishwa Vidyapeetham with a strong academic foundation (CGPA 9.16) and a deep interest in AI Engineering and Software Engineering. I enjoy building practical systems across computer vision, machine learning, algorithms, and embedded hardware.',
+  bio: 'I am a B.Tech student at Amrita Vishwa Vidyapeetham with a strong interest in Artificial Intelligence, Machine Learning and Software Engineering. I enjoy solving real-world problems through intelligent applications, algorithms and practical software development while continuously exploring emerging technologies.',
   github: 'https://github.com/bharghavareddy615',
   // Editable placeholders for contact & social links
   email: 'bharghavareddy615@gmail.com',
