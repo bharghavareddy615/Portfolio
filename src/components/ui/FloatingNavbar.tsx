@@ -24,7 +24,7 @@ export const FloatingNavbar: React.FC = () => {
   }, []);
 
   return (
-    <header className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none">
+    <header className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 pt-[env(safe-area-inset-top)] pointer-events-none">
       <nav
         aria-label="Primary Navigation"
         className={`mx-auto max-w-5xl rounded-2xl glass-panel pointer-events-auto transition-all duration-300 ${

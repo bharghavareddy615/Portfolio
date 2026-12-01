@@ -127,12 +127,16 @@ export const EducationSection: React.FC = () => {
 
             {/* Compact 3D Canvas for Mobile/Tablet */}
             {webglSupported && (
-              <div className="lg:hidden h-64 w-full rounded-3xl glass-panel overflow-hidden">
+              <div
+                style={{ touchAction: 'pan-y' }}
+                className="lg:hidden h-60 w-full rounded-3xl glass-panel overflow-hidden"
+              >
                 <Suspense fallback={null}>
                   <Canvas
                     dpr={[1, 1.5]}
-                    camera={{ position: [-1.35, 0.15, 4.9], fov: 42 }}
+                    camera={{ position: [-1.35, 0.15, 5.1], fov: 42 }}
                     gl={{ antialias: true, alpha: true }}
+                    style={{ touchAction: 'pan-y' }}
                   >
                     <EducationScene3D
                       scrollProgress={scrollProgress}
@@ -215,10 +219,20 @@ export const EducationSection: React.FC = () => {
                       <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white/95 to-transparent dark:from-slate-900/95 dark:to-transparent" />
                     </div>
 
+                    {/* Mobile/Tablet Campus Photo Banner */}
+                    <div className="md:hidden relative h-36 w-full overflow-hidden">
+                      <img
+                        src={edu.campusImage}
+                        alt={`${edu.institution} campus`}
+                        className="h-full w-full object-cover"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white/80 to-transparent dark:from-slate-900/80 dark:to-transparent" />
+                    </div>
+
                     {/* Foreground Card Content */}
-                    <div className="relative z-10 flex items-center gap-4 p-4 sm:p-5 md:pr-52 xl:pr-60">
+                    <div className="relative z-10 flex items-center gap-3.5 sm:gap-4 p-4 sm:p-5 md:pr-52 xl:pr-60">
                       {/* Verified Institution Logo */}
-                      <div className="h-20 w-20 sm:h-22 sm:w-22 shrink-0 rounded-2xl bg-white p-1.5 shadow-sm border border-white flex items-center justify-center overflow-hidden">
+                      <div className="h-16 w-16 sm:h-22 sm:w-22 shrink-0 rounded-2xl bg-white p-1.5 shadow-sm border border-white flex items-center justify-center overflow-hidden">
                         <img
                           src={edu.logo}
                           alt={`${edu.institution} logo`}

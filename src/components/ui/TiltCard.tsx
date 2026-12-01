@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { useIsTouchDevice } from '../../hooks/useIsTouchDevice';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 interface TiltCardProps {
@@ -9,11 +10,12 @@ interface TiltCardProps {
 export const TiltCard: React.FC<TiltCardProps> = ({ children, className = '' }) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const reducedMotion = useReducedMotion();
+  const isTouch = useIsTouchDevice();
   const [transform, setTransform] = useState('perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)');
   const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reducedMotion || !cardRef.current) return;
+    if (reducedMotion || isTouch || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;

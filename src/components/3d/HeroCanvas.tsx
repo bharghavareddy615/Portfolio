@@ -2,6 +2,7 @@ import React, { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { useTheme } from '../../context/ThemeContext';
+import { useIsTouchDevice } from '../../hooks/useIsTouchDevice';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useWebGLSupport } from '../../hooks/useWebGLSupport';
 
@@ -36,13 +37,17 @@ export const HeroCanvas: React.FC<{ className?: string }> = ({ className = '' })
   const { theme } = useTheme();
   const reducedMotion = useReducedMotion();
   const webglSupported = useWebGLSupport();
+  const isTouch = useIsTouchDevice();
 
   if (!webglSupported) {
     return <WebGLFallback theme={theme} />;
   }
 
   return (
-    <div className={`relative w-full rounded-3xl overflow-hidden ${className || 'h-[360px] sm:h-[420px] lg:h-[440px]'}`}>
+    <div
+      style={{ touchAction: isTouch ? 'pan-y' : 'none' }}
+      className={`relative w-full rounded-3xl overflow-hidden ${className || 'h-[300px] sm:h-[420px] lg:h-[500px]'}`}
+    >
       <Suspense
         fallback={
           <div className="h-full w-full flex items-center justify-center glass-panel rounded-3xl">
@@ -51,29 +56,32 @@ export const HeroCanvas: React.FC<{ className?: string }> = ({ className = '' })
         }
       >
         <Canvas
-          dpr={[1, 2]}
-          camera={{ position: [0.15, 0.45, 5.2], fov: 39 }}
+          dpr={isTouch ? [1, 1.5] : [1, 2]}
+          camera={{ position: [0.15, 0.45, isTouch ? 5.5 : 5.2], fov: 39 }}
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+          style={{ touchAction: isTouch ? 'pan-y' : 'none' }}
         >
           {theme === 'light' ? (
             <LightLaptopScene reducedMotion={reducedMotion} />
           ) : (
             <DarkNeuralScene reducedMotion={reducedMotion} />
           )}
-          <OrbitControls
-            enableZoom={false}
-            enablePan={false}
-            rotateSpeed={0.65}
-            dampingFactor={0.06}
-            minPolarAngle={Math.PI / 3.4}
-            maxPolarAngle={Math.PI / 1.95}
-          />
+          {!isTouch && (
+            <OrbitControls
+              enableZoom={false}
+              enablePan={false}
+              rotateSpeed={0.65}
+              dampingFactor={0.06}
+              minPolarAngle={Math.PI / 3.4}
+              maxPolarAngle={Math.PI / 1.95}
+            />
+          )}
         </Canvas>
       </Suspense>
 
       {/* Subtle Interactive Hint */}
       <div className="pointer-events-none absolute bottom-3 right-3 rounded-full px-3.5 py-1.5 text-[11px] font-medium glass-panel text-slate-600 dark:text-slate-300">
-        Drag to rotate • Move cursor
+        {isTouch ? 'Live 3D Scene' : 'Drag to rotate • Move cursor'}
       </div>
     </div>
   );

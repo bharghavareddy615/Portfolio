@@ -31,7 +31,7 @@ export const HeroSection: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.06 }}
           >
-            <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+            <h1 className="text-[30px] sm:text-5xl xl:text-[54px] font-bold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
               {PERSONAL_INFO.name}
             </h1>
             <p className="mt-4 text-lg sm:text-xl font-medium text-slate-700 dark:text-slate-200">
@@ -97,29 +97,29 @@ export const HeroSection: React.FC = () => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.24 }}
-            className="grid grid-cols-3 gap-3 pt-2 max-w-md"
+            className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-2 max-w-md"
           >
-            <div className="neu-surface rounded-2xl px-4 py-3">
-              <p className="text-xl sm:text-2xl font-mono font-bold text-emerald-600 dark:text-cyan-400">
+            <div className="neu-surface rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3">
+              <p className="text-lg sm:text-2xl font-mono font-bold text-emerald-600 dark:text-cyan-400">
                 {PERSONAL_INFO.cgpa}
               </p>
-              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <p className="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400">
                 B.Tech CGPA
               </p>
             </div>
-            <div className="neu-surface rounded-2xl px-4 py-3">
-              <p className="text-xl sm:text-2xl font-mono font-bold text-slate-900 dark:text-white">
+            <div className="neu-surface rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3">
+              <p className="text-lg sm:text-2xl font-mono font-bold text-slate-900 dark:text-white">
                 {FEATURED_PROJECTS.length}
               </p>
-              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                Featured Projects
+              <p className="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                Projects
               </p>
             </div>
-            <div className="neu-surface rounded-2xl px-4 py-3">
-              <p className="text-xl sm:text-2xl font-mono font-bold text-slate-900 dark:text-white">
+            <div className="neu-surface rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3">
+              <p className="text-lg sm:text-2xl font-mono font-bold text-slate-900 dark:text-white">
                 {ALL_SKILLS.length}
               </p>
-              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <p className="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400">
                 Core Skills
               </p>
             </div>
@@ -133,8 +133,8 @@ export const HeroSection: React.FC = () => {
           transition={{ duration: 0.65, delay: 0.1 }}
           className="lg:col-span-7"
         >
-          <div className="glass-panel rounded-[2rem] p-2 sm:p-3">
-            <HeroCanvas className="h-[380px] sm:h-[460px] lg:h-[520px]" />
+          <div className="glass-panel rounded-[2rem] p-1.5 sm:p-3">
+            <HeroCanvas className="h-[300px] sm:h-[440px] lg:h-[520px]" />
           </div>
         </motion.div>
       </div>

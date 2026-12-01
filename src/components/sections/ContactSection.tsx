@@ -139,7 +139,7 @@ export const ContactSection: React.FC = () => {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Recruiter / Collaborator"
-                        className="w-full rounded-xl px-4 py-2.5 text-sm bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-cyan-400"
+                        className="w-full rounded-xl px-4 py-2.5 text-base sm:text-sm bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-cyan-400"
                       />
                     </div>
                     <div>
@@ -153,7 +153,7 @@ export const ContactSection: React.FC = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="w-full rounded-xl px-4 py-2.5 text-sm bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-cyan-400"
+                        className="w-full rounded-xl px-4 py-2.5 text-base sm:text-sm bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-cyan-400"
                       />
                     </div>
                   </div>
@@ -168,7 +168,7 @@ export const ContactSection: React.FC = () => {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Let's discuss AI Engineering or Software Engineering opportunities..."
-                      className="w-full rounded-xl px-4 py-2.5 text-sm bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-cyan-400 resize-none"
+                      className="w-full rounded-xl px-4 py-2.5 text-base sm:text-sm bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-cyan-400 resize-none"
                     />
                   </div>
                   <MagneticButton
