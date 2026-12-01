@@ -35,6 +35,24 @@ function createBookSpineTexture(label: string, bg: string, textColor: string): T
   return tex;
 }
 
+function createPageEdgeTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.fillStyle = '#f6f3ea';
+    ctx.fillRect(0, 0, 64, 128);
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
+    for (let y = 4; y < 128; y += 6) {
+      ctx.fillRect(0, y, 64, 1.5);
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 interface RealisticBookProps {
   position: [number, number, number];
   rotationY: number;
@@ -43,6 +61,7 @@ interface RealisticBookProps {
   height: number;
   coverColor: string;
   spineTexture: THREE.CanvasTexture;
+  pageTexture: THREE.CanvasTexture;
 }
 
 const RealisticBook: React.FC<RealisticBookProps> = ({
@@ -53,6 +72,7 @@ const RealisticBook: React.FC<RealisticBookProps> = ({
   height,
   coverColor,
   spineTexture,
+  pageTexture,
 }) => {
   const coverThickness = 0.032;
   const pageHeight = height - coverThickness * 2;
@@ -66,7 +86,7 @@ const RealisticBook: React.FC<RealisticBookProps> = ({
         smoothness={3}
         position={[0, -height / 2 + coverThickness / 2, 0]}
       >
-        <meshStandardMaterial color={coverColor} roughness={0.32} metalness={0.18} />
+        <meshStandardMaterial color={coverColor} roughness={0.28} metalness={0.24} />
       </RoundedBox>
 
       {/* Top Hardcover */}
@@ -76,32 +96,28 @@ const RealisticBook: React.FC<RealisticBookProps> = ({
         smoothness={3}
         position={[0, height / 2 - coverThickness / 2, 0]}
       >
-        <meshStandardMaterial color={coverColor} roughness={0.32} metalness={0.18} />
+        <meshStandardMaterial color={coverColor} roughness={0.28} metalness={0.24} />
       </RoundedBox>
 
-      {/* Cream White Pages Block (recessed slightly from cover edges) */}
+      {/* Detailed Cream White Pages Block */}
       <RoundedBox
         args={[width - 0.06, pageHeight, depth - 0.05]}
         radius={0.01}
         smoothness={2}
         position={[0.015, 0, -0.015]}
       >
-        <meshStandardMaterial color="#f5f2e9" roughness={0.78} metalness={0.02} />
+        <meshStandardMaterial map={pageTexture} roughness={0.75} metalness={0.03} />
       </RoundedBox>
 
-      {/* Rounded Front Spine */}
-      <RoundedBox
-        args={[width, height, 0.06]}
-        radius={0.025}
-        smoothness={4}
-        position={[0, 0, depth / 2 - 0.02]}
-      >
-        <meshStandardMaterial color={coverColor} roughness={0.3} metalness={0.2} />
-      </RoundedBox>
+      {/* Curved Front Spine */}
+      <mesh position={[0, 0, depth / 2 - 0.01]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[height / 2, height / 2, width, 16, 1, false, 0, Math.PI]} />
+        <meshStandardMaterial color={coverColor} roughness={0.26} metalness={0.26} />
+      </mesh>
 
       {/* Spine Label */}
-      <mesh position={[0, 0, depth / 2 + 0.012]}>
-        <planeGeometry args={[width * 0.86, height * 0.72]} />
+      <mesh position={[0, 0, depth / 2 + height / 2 - 0.008]}>
+        <planeGeometry args={[width * 0.84, height * 0.68]} />
         <meshBasicMaterial map={spineTexture} />
       </mesh>
     </group>
@@ -131,26 +147,29 @@ export const EducationScene3D: React.FC<EducationScene3DProps> = ({
     [isDark]
   );
 
-  // Curved 3D Emerald/Cyan Glass Timeline Ribbon pushed cleanly behind cards (z <= -1.2)
+  const pageTexture = useMemo(() => createPageEdgeTexture(), []);
+
+  // Curved 3D Emerald/Cyan Glass Timeline Ribbon clearly sweeping around & behind cards
   const ribbonGeometry = useMemo(() => {
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.4, 1.45, -1.3),
-      new THREE.Vector3(2.3, 1.3, -1.8),
-      new THREE.Vector3(3.15, 0.55, -1.25),
-      new THREE.Vector3(0.35, 0.0, -1.15),
-      new THREE.Vector3(2.85, -0.55, -1.7),
-      new THREE.Vector3(1.9, -1.25, -1.35),
-      new THREE.Vector3(-0.2, -1.42, -0.85),
+      new THREE.Vector3(-0.6, 1.55, -0.95),
+      new THREE.Vector3(2.45, 1.48, -1.55),
+      new THREE.Vector3(3.45, 0.7, -1.1),
+      new THREE.Vector3(0.15, 0.08, -0.95),
+      new THREE.Vector3(3.2, -0.58, -1.45),
+      new THREE.Vector3(2.1, -1.32, -1.05),
+      new THREE.Vector3(-0.35, -1.46, -0.7),
     ]);
-    return new THREE.TubeGeometry(curve, 110, 0.06, 16, false);
+    return new THREE.TubeGeometry(curve, 120, 0.088, 18, false);
   }, []);
 
   useEffect(() => {
     return () => {
       ribbonGeometry.dispose();
+      pageTexture.dispose();
       spineTextures.forEach((t) => t.dispose());
     };
-  }, [ribbonGeometry, spineTextures]);
+  }, [ribbonGeometry, pageTexture, spineTextures]);
 
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
@@ -236,6 +255,7 @@ export const EducationScene3D: React.FC<EducationScene3DProps> = ({
           height={0.26}
           coverColor={isDark ? '#4c1d95' : '#f5d08a'}
           spineTexture={spineTextures[2]}
+          pageTexture={pageTexture}
         />
 
         {/* Middle Book: Intermediate */}
@@ -247,6 +267,7 @@ export const EducationScene3D: React.FC<EducationScene3DProps> = ({
           height={0.25}
           coverColor={isDark ? '#334155' : '#e2e8f0'}
           spineTexture={spineTextures[1]}
+          pageTexture={pageTexture}
         />
 
         {/* Top Book: B.Tech */}
@@ -258,6 +279,7 @@ export const EducationScene3D: React.FC<EducationScene3DProps> = ({
           height={0.25}
           coverColor={isDark ? '#0891b2' : '#10b981'}
           spineTexture={spineTextures[0]}
+          pageTexture={pageTexture}
         />
 
         {/* Floating Graduation Cap above the B.Tech Book */}
@@ -298,11 +320,11 @@ export const EducationScene3D: React.FC<EducationScene3DProps> = ({
           <meshStandardMaterial
             color={accentColor}
             emissive={accentColor}
-            emissiveIntensity={isDark ? 0.5 : 0.3}
-            metalness={0.35}
-            roughness={0.16}
+            emissiveIntensity={isDark ? 0.65 : 0.45}
+            metalness={0.4}
+            roughness={0.14}
             transparent
-            opacity={0.5}
+            opacity={0.76}
           />
         </mesh>
 

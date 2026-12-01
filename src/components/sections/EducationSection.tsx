@@ -75,7 +75,7 @@ export const EducationSection: React.FC = () => {
     <section
       id="education"
       ref={sectionRef}
-      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
       {/* Background 3D Canvas on Desktop (wider camera framing so no 3D object clips) */}
       {webglSupported && (
@@ -146,11 +146,11 @@ export const EducationSection: React.FC = () => {
             )}
 
             {/* Desktop spacer where 3D Books + Floating Graduation Cap sit */}
-            <div className="hidden lg:block h-80" aria-hidden="true" />
+            <div className="hidden lg:block h-64" aria-hidden="true" />
           </div>
 
-          {/* Right Column: Floating Glass Institution Cards with Blended Enlarged Campus Images */}
-          <div className="lg:col-span-8 space-y-6">
+          {/* Right Column: Floating Glass Institution Cards with Crisp Campus Images */}
+          <div className="lg:col-span-8 space-y-5">
             {EDUCATION_LIST.map((edu, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -185,25 +185,25 @@ export const EducationSection: React.FC = () => {
                     />
                   </div>
 
-                  {/* Floating Glass Card with Seamless Blended Campus Image */}
+                  {/* Floating Glass Card with Sharp, Vibrant Campus Image */}
                   <div
                     style={{
                       transform: reducedMotion
                         ? undefined
                         : isActive
-                          ? 'perspective(1200px) rotateY(-1.2deg) scale(1.018)'
+                          ? 'perspective(1200px) rotateY(-1.2deg) scale(1.015)'
                           : 'perspective(1200px) rotateY(0deg) scale(1)',
                     }}
-                    className={`relative flex-1 overflow-hidden rounded-3xl border transition-all duration-500 backdrop-blur-2xl ${
+                    className={`relative flex-1 overflow-hidden rounded-3xl border transition-all duration-500 backdrop-blur-xl ${
                       isActive
-                        ? 'bg-white/78 dark:bg-slate-900/72 border-emerald-400/65 dark:border-cyan-400/60 shadow-[0_24px_54px_-14px_rgba(16,185,129,0.22)] dark:shadow-[0_24px_54px_-14px_rgba(34,211,238,0.24)]'
-                        : 'bg-white/62 dark:bg-slate-900/58 border-white/85 dark:border-slate-700/50 shadow-lg opacity-95 hover:opacity-100'
+                        ? 'bg-white/75 dark:bg-slate-900/72 border-emerald-400/75 dark:border-cyan-400/65 shadow-[0_24px_54px_-14px_rgba(16,185,129,0.25),0_0_0_1px_rgba(255,255,255,0.6)_inset] dark:shadow-[0_24px_54px_-14px_rgba(34,211,238,0.28)]'
+                        : 'bg-white/62 dark:bg-slate-900/58 border-white/90 dark:border-slate-700/50 shadow-lg opacity-95 hover:opacity-100'
                     }`}
                   >
-                    {/* Enlarged Right-Side Campus Photo Blended Seamlessly via Soft Gradients */}
+                    {/* Right-Side Campus Photo (kept sharp & vibrant with narrow left-edge fade only) */}
                     <div
                       aria-hidden="true"
-                      className="hidden md:block pointer-events-none absolute inset-y-0 right-0 w-64 xl:w-72 overflow-hidden"
+                      className="hidden md:block pointer-events-none absolute inset-y-0 right-0 w-60 xl:w-72 overflow-hidden"
                     >
                       <img
                         src={edu.campusImage}
@@ -211,15 +211,14 @@ export const EducationSection: React.FC = () => {
                         className="h-full w-full object-cover transition-transform duration-700"
                         style={{ transform: isActive ? 'scale(1.04)' : 'scale(1)' }}
                       />
-                      {/* Soft Horizontal & Edge Gradient Blend */}
-                      <div className="absolute inset-0 bg-gradient-to-r from-white via-white/75 to-transparent dark:from-slate-900 dark:via-slate-900/75 dark:to-transparent" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-white/30 via-transparent to-white/25 dark:from-slate-900/40 dark:to-slate-900/25" />
+                      {/* Narrow Left-Edge Gradient Only (keeps building sharp & vibrant) */}
+                      <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white/95 to-transparent dark:from-slate-900/95 dark:to-transparent" />
                     </div>
 
                     {/* Foreground Card Content */}
-                    <div className="relative z-10 flex items-center gap-4 p-4 sm:p-5 md:pr-56 xl:pr-64">
+                    <div className="relative z-10 flex items-center gap-4 p-4 sm:p-5 md:pr-52 xl:pr-60">
                       {/* Verified Institution Logo */}
-                      <div className="h-20 w-20 sm:h-24 sm:w-24 shrink-0 rounded-2xl bg-white/95 p-1.5 shadow-sm border border-white flex items-center justify-center overflow-hidden">
+                      <div className="h-20 w-20 sm:h-22 sm:w-22 shrink-0 rounded-2xl bg-white p-1.5 shadow-sm border border-white flex items-center justify-center overflow-hidden">
                         <img
                           src={edu.logo}
                           alt={`${edu.institution} logo`}
@@ -228,8 +227,8 @@ export const EducationSection: React.FC = () => {
                       </div>
 
                       {/* Institution Details */}
-                      <div className="flex-1 min-w-0 space-y-1.5">
-                        <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                      <div className="flex-1 min-w-0 space-y-1">
+                        <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
                           {edu.institution}
                         </h3>
 

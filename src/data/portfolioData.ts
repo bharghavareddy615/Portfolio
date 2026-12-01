@@ -69,6 +69,7 @@ export const EDUCATION_LIST: EducationItem[] = [
     institution: 'Narayana Junior College',
     degree: 'Intermediate (MPC)',
     period: 'June 2023 – May 2025',
+    location: 'Vijayawada, Andhra Pradesh',
     percentage: 96.9,
     percentageDecimals: 1,
     logo: '/education/narayana-logo.jpg',
