@@ -86,7 +86,7 @@ export const AboutSection: React.FC = () => {
                     Focus
                   </p>
                   <p className="mt-1 font-display font-bold text-slate-900 dark:text-white">
-                    AI &amp; SWE
+                    AI &amp; SDE
                   </p>
                 </div>
               </div>

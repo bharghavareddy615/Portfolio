@@ -26,9 +26,9 @@ const PortfolioContent: React.FC = () => {
       <main>
         <HeroSection />
         <AboutSection />
-        <ProjectsSection />
-        <SkillsSection />
         <EducationSection />
+        <SkillsSection />
+        <ProjectsSection />
         <ExperienceSection />
         <CertificationsSection />
         <ResumeSection />
