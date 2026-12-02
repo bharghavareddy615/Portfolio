@@ -9,6 +9,7 @@ export interface ProjectItem {
   isConceptualCover?: boolean;
   hasDirectRepo?: boolean;
   liveUrl?: string;
+  presentationUrl?: string;
 }
 
 export interface SkillGroup {
@@ -156,14 +157,16 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   {
     id: 'smart-street-light',
     title: 'Smart Street Light System',
-    category: 'Embedded Systems • IoT',
+    category: 'Embedded Systems • Automation',
     description:
-      'Arduino Uno R3 based smart street lighting project engineered for automated illumination control.',
-    techStack: ['Arduino Uno R3', 'Embedded C/C++', 'Sensors'],
-    githubUrl: 'https://github.com/bharghavareddy615',
+      'Arduino Uno R3-based automated street lighting prototype featuring bidirectional vehicle detection with two IR sensors and sequential control of eight LED street lights.',
+    techStack: ['Arduino Uno R3', 'IR Sensors', 'Embedded C/C++', 'Automation'],
+    githubUrl: 'https://github.com/bharghavareddy615/Smart-Street-Light-System',
+    presentationUrl:
+      'https://github.com/bharghavareddy615/Smart-Street-Light-System/blob/main/Documentation/Smart_Street_Light_Presentation.pptx',
     coverImage: '/projects/smart-street-light.jpg',
-    isConceptualCover: true,
-    hasDirectRepo: false,
+    isConceptualCover: false,
+    hasDirectRepo: true,
   },
 ];
 

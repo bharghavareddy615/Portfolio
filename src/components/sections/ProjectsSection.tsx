@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, FileText } from 'lucide-react';
 import { FEATURED_PROJECTS } from '../../data/portfolioData';
 import { GithubIcon } from '../ui/BrandIcons';
 import { SectionHeading } from '../ui/SectionHeading';
@@ -26,19 +26,29 @@ export const ProjectsSection: React.FC = () => {
               transition={{ duration: 0.5, delay: idx * 0.08 }}
             >
               <TiltCard className="h-full rounded-3xl transition-all duration-300 hover:border-emerald-400/60 dark:hover:border-cyan-400/55">
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <div
+                  role="link"
+                  tabIndex={0}
+                  onClick={() => window.open(project.githubUrl, '_blank', 'noopener,noreferrer')}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      window.open(project.githubUrl, '_blank', 'noopener,noreferrer');
+                    }
+                  }}
                   aria-label={`Open ${project.title} on GitHub`}
-                  className="group flex h-full flex-col justify-between p-5 sm:p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:focus-visible:ring-cyan-400 rounded-3xl"
+                  className="group flex h-full cursor-pointer flex-col justify-between p-5 sm:p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:focus-visible:ring-cyan-400 rounded-3xl"
                 >
                   <div>
                     {/* Consistent 16:9 Cover Image with Smooth Zoom */}
                     <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/80 dark:border-cyan-400/20 bg-slate-100 dark:bg-slate-900 shadow-sm">
                       <img
                         src={project.coverImage}
-                        alt={`${project.title} conceptual cover`}
+                        alt={
+                          project.isConceptualCover
+                            ? `${project.title} conceptual cover`
+                            : `${project.title} hardware prototype`
+                        }
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
@@ -87,15 +97,35 @@ export const ProjectsSection: React.FC = () => {
                       ))}
                     </div>
 
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-600 group-hover:bg-emerald-500 dark:bg-gradient-to-r dark:from-cyan-500 dark:to-violet-600 shadow-sm transition-all">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 dark:bg-gradient-to-r dark:from-cyan-500 dark:to-violet-600 shadow-sm transition-all"
+                      >
                         <GithubIcon className="h-4 w-4" />
                         <span>View on GitHub</span>
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </span>
+                      </a>
+
+                      {project.presentationUrl && (
+                        <a
+                          href={project.presentationUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="neu-surface inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-emerald-700 dark:text-slate-200 dark:hover:text-cyan-300 transition-all"
+                        >
+                          <FileText className="h-4 w-4" />
+                          <span>View Presentation</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
                     </div>
                   </div>
-                </a>
+                </div>
               </TiltCard>
             </motion.div>
           ))}
