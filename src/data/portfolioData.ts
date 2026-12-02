@@ -159,7 +159,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     title: 'Smart Street Light System',
     category: 'Embedded Systems • Automation',
     description:
-      'Arduino Uno R3-based automated street lighting prototype featuring bidirectional vehicle detection with two IR sensors and sequential control of eight LED street lights.',
+      'Arduino Uno R3-based automated street lighting prototype using two IR sensors and eight LEDs for bidirectional sequential illumination.',
     techStack: ['Arduino Uno R3', 'IR Sensors', 'Embedded C/C++', 'Automation'],
     githubUrl: 'https://github.com/bharghavareddy615/Smart-Street-Light-System',
     presentationUrl:
